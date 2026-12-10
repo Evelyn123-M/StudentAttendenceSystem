@@ -1,0 +1,24 @@
+## .NET build output
+**/bin/
+**/obj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+
+## Local files
+*.local.json
+.env
+
+## Test results
+TestResults/
+
+## OS files
+.DS_Store
+Thumbs.db

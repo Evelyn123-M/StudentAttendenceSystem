@@ -1,0 +1,4 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+<div class="p-4 mb-4 bg-light rounded-3"><h1>Student Attendance System</h1><p class="lead">A simple system for registering students, recording daily attendance, and viewing useful reports.</p><p>Teacher: <strong>@User.Identity?.Name</strong></p></div>
+<div class="row g-3"><div class="col-md-6"><div class="card text-bg-primary"><div class="card-body"><h5>Registered students</h5><p class="display-5">@Model.StudentCount</p><a class="btn btn-light" asp-controller="Students" asp-action="Index">Manage students</a></div></div></div><div class="col-md-6"><div class="card text-bg-success"><div class="card-body"><h5>Classes</h5><p class="display-5">@Model.ClassCount</p><a class="btn btn-light" asp-controller="Attendance" asp-action="Index">Take attendance</a></div></div></div></div>

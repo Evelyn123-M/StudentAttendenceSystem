@@ -1,0 +1,14 @@
+@model AttendanceFormViewModel
+@{ ViewData["Title"] = "Take Attendance"; var classes = ViewBag.Classes as List<string> ?? []; }
+<h1>Take attendance</h1>
+<form asp-action="Take" method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-md-4"><label asp-for="ClassName" class="form-label"></label><select asp-for="ClassName" class="form-select"><option value="">Choose a class</option>@foreach (var item in classes) { <option value="@item">@item</option> }</select></div>
+    <div class="col-md-3"><label asp-for="AttDate" class="form-label"></label><input asp-for="AttDate" class="form-control" /></div>
+    <div class="col-auto"><button class="btn btn-primary">Load students</button></div>
+</form>
+@if (ViewBag.HasExisting == true) { <div class="alert alert-warning">Attendance already exists for this class and date. Saving will update it without creating duplicates.</div> }
+@if (Model.Students.Count > 0) {
+<form asp-action="Save" method="post"><input type="hidden" asp-for="ClassName" /><input type="hidden" asp-for="AttDate" />
+<table class="table table-bordered"><thead><tr><th>Student ID</th><th>Name</th><th>Status</th></tr></thead><tbody>
+@for (var i = 0; i < Model.Students.Count; i++) { <tr><td><input type="hidden" asp-for="Students[i].StudentId" />@Model.Students[i].StudentId</td><td><input type="hidden" asp-for="Students[i].FullName" />@Model.Students[i].FullName</td><td><select asp-for="Students[i].Status" class="form-select"><option>Present</option><option>Absent</option></select></td></tr> }
+</tbody></table><button class="btn btn-success">Save attendance</button></form> }
